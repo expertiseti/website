@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="500" height="500">
+<defs>
+<linearGradient id="lg" gradientUnits="userSpaceOnUse" x1="44" y1="86" x2="93" y2="28"><stop offset="0" stop-color="#f98f45"/><stop offset="1" stop-color="#fcab62"/></linearGradient>
+<linearGradient id="lw" x1="0" y1="0" x2="1" y2="1"><stop offset=".4" stop-color="#fcab62"/><stop offset="1" stop-color="#f98f45"/></linearGradient>
+<radialGradient id="lb" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#8fd8ff"/><stop offset=".5" stop-color="#1b8bd3"/><stop offset="1" stop-color="#0b4f9a"/></radialGradient>
+<clipPath id="lh"><circle cx="60" cy="60" r="30"/></clipPath>
+<clipPath id="lo"><circle cx="60" cy="60" r="48"/></clipPath>
+</defs>
+<g transform="rotate(-24 60 60)"><path d="M4 60 A56 19 0 0 1 116 60" fill="none" stroke="#5fc3f2" stroke-width="3.2" opacity=".55"/></g>
+<g transform="translate(60 60) scale(.78) translate(-60 -60)">
+<circle cx="60" cy="60" r="39" fill="none" stroke="#2f5fc4" stroke-width="18"/>
+<circle cx="60" cy="60" r="39" fill="none" stroke="url(#lw)" stroke-width="18" stroke-dasharray="49.7 245" transform="rotate(-50 60 60)"/>
+<g clip-path="url(#lh)"><line x1="32.7" y1="76.2" x2="71.3" y2="30.3" stroke="#2f5fc4" stroke-width="13"/></g>
+<g clip-path="url(#lo)"><line x1="44.1" y1="85.9" x2="93" y2="27.7" stroke="url(#lg)" stroke-width="17"/></g>
+</g>
+<g transform="rotate(-24 60 60)"><path d="M4 60 A56 19 0 0 0 116 60" fill="none" stroke="#5fc3f2" stroke-width="3.2" stroke-linecap="round"/></g>
+<circle cx="107.5" cy="50" r="8" fill="url(#lb)"/>
+<circle cx="14" cy="73" r="4.2" fill="#fa9a50"/>
+</svg>
