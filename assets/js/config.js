@@ -19,11 +19,11 @@ window.SITE_CONFIG = {
      Create two forms in your Formspree dashboard ("Contact" and "Job applications")
      and paste their endpoints below, e.g. "https://formspree.io/f/abcdwxyz". */
   formspree: {
-    contact: "https://formspree.io/f/YOUR_CONTACT_FORM_ID",
-    apply:   "https://formspree.io/f/YOUR_APPLY_FORM_ID",
+    contact: "https://formspree.io/f/xnpdekar",
+    apply:   "https://formspree.io/f/mljbqyee",
     /* Web design request form. Create a third Formspree form, or paste the
        same link as "contact" to receive these requests in the same inbox. */
-    webdesign: "https://formspree.io/f/YOUR_WEBDESIGN_FORM_ID"
+    webdesign: "https://formspree.io/f/xoedgoqd"
   },
 
   /* WEB DESIGN PRICES (Canadian dollars, before taxes).
