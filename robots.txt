@@ -2,4 +2,3 @@ User-agent: *
 Allow: /
 
 Sitemap: https://expertiseti.ca/sitemap.xml
-
