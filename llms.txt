@@ -1,0 +1,24 @@
+# ExpertiseTI
+
+> ExpertiseTI is a bilingual (French and English) firm based in Montréal, Québec, Canada. It provides IT and business intelligence (BI) consulting, IT recruitment, website design, and custom web tools such as price estimators, configurators, online booking and guided questionnaires.
+
+## Main pages
+- [Services](https://expertiseti.ca/services.html): IT, BI, data, cloud and AI consulting
+- [Web design studio](https://expertiseti.ca/web-design.html): packages, prices and custom features
+- [Price estimator demo](https://expertiseti.ca/demo-estimator.html): a live example of a custom tool
+- [Free website check-up](https://expertiseti.ca/site-checkup.html): speed, mobile and search scores for any site
+- [Live demos](https://expertiseti.ca/demos.html): configurator, booking, smart form, guided diagnostic
+- [Business tools](https://expertiseti.ca/business-tools.html): reporting savings calculator and digital maturity quiz
+- [Recruitment](https://expertiseti.ca/recruitment.html): IT and BI recruitment for employers
+- [Job openings](https://expertiseti.ca/jobs.html)
+- [FAQ](https://expertiseti.ca/faq.html)
+- [Articles](https://expertiseti.ca/articles.html): website costs, website performance, BI and AI for small businesses
+- [Contact](https://expertiseti.ca/contact.html)
+
+## Français
+- [Accueil](https://expertiseti.ca/fr/index.html)
+- [Conception Web](https://expertiseti.ca/fr/conception-web.html)
+- [Services](https://expertiseti.ca/fr/services.html)
+- [Nous joindre](https://expertiseti.ca/fr/nous-joindre.html)
+
+Contact: info@expertiseti.ca

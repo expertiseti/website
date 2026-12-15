@@ -25,6 +25,10 @@
 <link rel="preload" href="../assets/fonts/interdisplay-semibold.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="../assets/fonts/inter-regular.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="../assets/css/styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "@id": "https://expertiseti.ca/#business", "name": "ExpertiseTI", "url": "https://expertiseti.ca/fr/", "logo": "https://expertiseti.ca/assets/img/icon-512.png", "image": "https://expertiseti.ca/assets/img/og-image-fr.png", "email": "info@expertiseti.ca", "description": "Solutions et ressources en technologies de l’information et en intelligence d’affaires : services-conseils, recrutement, conception de sites Web et outils sur mesure.", "areaServed": [{"@type": "AdministrativeArea", "name": "Québec"}, {"@type": "Country", "name": "Canada"}], "availableLanguage": ["fr", "en"], "priceRange": "$$", "knowsAbout": ["Web design", "Business intelligence", "IT consulting", "IT recruitment", "Artificial intelligence"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "ExpertiseTI", "url": "https://expertiseti.ca/", "inLanguage": ["en-CA", "fr-CA"]}</script>
+<link rel="stylesheet" href="../assets/css/tools.css">
+<link rel="stylesheet" href="../assets/css/hero.css">
 </head>
 <body data-apply-url="postuler.html" data-assets="../assets/" data-pages='{"home": "index.html", "about": "a-propos.html", "services": "services.html", "employers": "recrutement.html", "jobs": "emplois.html", "apply": "postuler.html", "contact": "nous-joindre.html", "privacy": "confidentialite.html", "help": "aide.html", "gallery": "galerie-services.html", "webdesign": "conception-web.html", "product": "produit.html"}'>
 <a class="skip-link" href="#main">Aller au contenu</a>
@@ -47,18 +51,19 @@
 </header>
 <main id="main">
 
-<section class="hero">
-  <canvas class="hero-canvas" data-fx="hero" aria-hidden="true" data-captions='["Technologies de l’information","Intelligence artificielle","Intelligence d’affaires","Ingénierie des données"]'></canvas>
-  <div class="hero-hud" aria-hidden="true"><span class="hud-idx"></span><span class="hud-label"></span><span class="hud-bar"><i></i></span></div>
+<section class="hero hero--px" data-hero-px data-lang="fr">
+  <canvas class="hero-canvas" aria-hidden="true"></canvas>
   <div class="container">
     <div class="hero-copy">
-      <span class="eyebrow">TI · BI · IA — Services-conseils et recrutement</span>
-      <h1>L’expertise et les talents pour transformer vos données en <span class="text-grad">résultats</span>.</h1>
-      <p class="lead">ExpertiseTI offre des solutions et des ressources en technologies de l’information et en intelligence d’affaires (BI). De la stratégie à la livraison, nous appuyons vos projets avec des consultants chevronnés et nous recrutons les professionnels TI et BI dont vos équipes ont besoin pour croître.</p>
-      <div class="hero-ctas">
-        <a class="btn btn--primary" href="services.html">Découvrir nos services<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a class="btn btn--ghost" href="emplois.html">Voir les offres d’emploi</a>
-      </div>
+      <span class="eyebrow hx-swap" data-hx="eb">TI · BI · IA — Services-conseils et recrutement</span>
+      <h1 class="hx-swap" data-hx="h">L’expertise et les talents pour transformer vos données en <span class="text-grad">résultats</span>.</h1>
+      <p class="lead hx-swap" data-hx="s">ExpertiseTI offre des solutions et des ressources en technologies de l’information et en intelligence d’affaires (BI). De la stratégie à la livraison, nous appuyons vos projets avec des consultants chevronnés et nous recrutons les professionnels TI et BI dont vos équipes ont besoin pour croître.</p>
+      <form class="hx-ask" action="services.html" method="get" autocomplete="off">
+        <label class="sr-only" for="hx-q">De quoi avez-vous besoin?</label>
+        <input id="hx-q" type="text" maxlength="80" placeholder="J’ai besoin de…">
+        <button class="btn btn--primary" type="submit">Montrez-moi</button>
+      </form>
+      <div class="hx-chips" role="group" aria-label="Services"><button type="button" data-s="bi" style="--c:#7cc4f5" aria-pressed="false">Tableaux de bord et BI</button><button type="button" data-s="ai" style="--c:#b79cff" aria-pressed="false">IA et automatisation</button><button type="button" data-s="web" style="--c:#ffb347" aria-pressed="false">Un site Web</button><button type="button" data-s="talent" style="--c:#4fd1a5" aria-pressed="false">Talents</button></div>
       <ul class="hero-badges">
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg>Services-conseils et recrutement</li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg>Studio de conception Web</li>
@@ -66,6 +71,8 @@
       </ul>
     </div>
   </div>
+  <p class="hx-hint" aria-hidden="true">Passez dans les particules · cliquez pour les disperser</p>
+  <script type="application/json" class="hx-t">{"ph": ["J’ai besoin d’un tableau de bord…", "J’ai besoin d’un site Web…", "Je cherche un analyste…", "Automatiser mes rapports…"], "bi": {"w": "BI", "e": "Intelligence d’affaires", "h": "Vos chiffres, <span class=\"text-grad\">enfin lisibles.<\/span>", "s": "Des tableaux de bord qui se mettent à jour tout seuls, bâtis sur des données fiables.", "c": "Voir nos services BI", "u": "services.html#business-intelligence"}, "ai": {"w": "IA", "e": "IA et automatisation", "h": "L’automatisation qui <span class=\"text-grad\">rapporte.<\/span>", "s": "Des assistants et des automatisations pour les tâches répétitives, avec une personne qui garde le contrôle.", "c": "Voir nos services IA", "u": "services.html#artificial-intelligence"}, "web": {"w": "WEB", "e": "Studio de conception Web", "h": "Un site Web qui <span class=\"text-grad\">travaille pour vous.<\/span>", "s": "Des sites bilingues qui donnent des estimations, prennent les rendez-vous et amènent des demandes.", "c": "Évaluer mon site actuel", "u": "bilan-site.html"}, "talent": {"w": "TALENT", "e": "Recrutement", "h": "La bonne personne, <span class=\"text-grad\">trouvée.<\/span>", "s": "Des professionnels TI et BI pour votre équipe, et des postes pour les candidats.", "c": "Services de recrutement", "u": "recrutement.html", "c2": "Voir les offres d’emploi", "u2": "emplois.html"}}</script>
 </section>
 <div class="marquee" role="region" aria-label="Technologies que nous utilisons"><div class="marquee-track"><ul><li>Power BI</li><li>Microsoft Fabric</li><li>Azure</li><li>Databricks</li><li>Snowflake</li><li>SQL Server</li><li>Python</li><li>Tableau</li><li>AWS</li><li>Azure Data Factory</li><li>Power Apps</li><li>Microsoft Purview</li><li>.NET</li><li>Qlik</li></ul><ul aria-hidden="true"><li>Power BI</li><li>Microsoft Fabric</li><li>Azure</li><li>Databricks</li><li>Snowflake</li><li>SQL Server</li><li>Python</li><li>Tableau</li><li>AWS</li><li>Azure Data Factory</li><li>Power Apps</li><li>Microsoft Purview</li><li>.NET</li><li>Qlik</li></ul></div></div>
 <section class="section section--tight stats-wrap">
@@ -267,6 +274,7 @@
     </div>
   </div>
 </section>
+<section class="section" id="free-tools"><div class="container"><div class="section-head reveal"><span class="eyebrow">Outils gratuits</span><h2>Utiles en deux minutes, sans inscription</h2></div><div class="tl-cards"><article class="card reveal"><h3>Bilan de site gratuit</h3><p>Entrez l’adresse de votre site et obtenez ses notes de vitesse, d’affichage sur téléphone et de référencement.</p><a href="bilan-site.html">Vérifier mon site →</a></article><article class="card reveal"><h3>Aperçu instantané</h3><p>Choisissez votre secteur et vos couleurs et voyez une page d’accueil pour votre entreprise en quelques secondes.</p><a href="apercu-site.html">Voir mon aperçu →</a></article><article class="card reveal"><h3>Démos en direct</h3><p>Essayez un estimateur, un configurateur, la réservation en ligne, un formulaire intelligent et un diagnostic guidé.</p><a href="demos.html">Essayer les démos →</a></article><article class="card reveal"><h3>Calculateur d’économies</h3><p>Voyez ce que vous coûtent les rapports manuels chaque année, et ce que l’automatisation pourrait vous redonner.</p><a href="outils-affaires.html#savings">Calculer →</a></article><article class="card reveal"><h3>Questionnaire de maturité numérique</h3><p>Dix questions sur les données, l’automatisation et l’IA. Une note et trois points de départ.</p><a href="outils-affaires.html#quiz">Répondre au questionnaire →</a></article></div></div></section>
 <section class="section section--tight">
   <div class="container">
     <div class="cta-band reveal">
@@ -287,7 +295,7 @@
         <ul class="social"><li><a data-social="linkedin" href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg></a></li><li><a data-social="facebook" href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5H16l.4-3h-2.9V8.6c0-.87.25-1.46 1.5-1.46h1.6V4.46A21 21 0 0 0 14.27 4.3c-2.3 0-3.87 1.4-3.87 3.98V10.5H7.8v3h2.6V21z"/></svg></a></li><li><a data-social="instagram" href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a></li><li><a data-social="x" href="#" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.33l4.37 5.78zm-1.08 16.17h1.7L7.4 4.74H5.57z"/></svg></a></li><li><a data-social="youtube" href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.76-1.77C18.25 5 12 5 12 5s-6.25 0-7.84.43A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.76 1.77C5.75 19 12 19 12 19s6.25 0 7.84-.43a2.5 2.5 0 0 0 1.76-1.77A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15V9l5.2 3z"/></svg></a></li></ul>
       </div>
       <div>
-        <h4>Entreprise</h4>
+        <h2 class="fh">Entreprise</h2>
         <ul class="footer-links">
           <li><a href="a-propos.html">À propos</a></li>
           <li><a href="services.html">Nos services</a></li>
@@ -296,17 +304,17 @@
           <li><a href="recrutement.html">Recrutement et placement</a></li>
           <li><a href="emplois.html">Offres d’emploi</a></li>
           <li><a href="postuler.html">Postuler</a></li>
-          <li><a href="aide.html">Centre d’aide</a></li>
+          <li><a href="aide.html">Centre d’aide</a></li> <li><a href="faq.html">FAQ</a></li> <li><a href="articles.html">Articles</a></li> <li><a href="bilan-site.html">Bilan de site gratuit</a></li>
         </ul>
       </div>
       <div>
-        <h4>Expertise</h4>
+        <h2 class="fh">Expertise</h2>
         <ul class="footer-links">
           <li><a href="services.html#business-intelligence">Intelligence d’affaires et analytique</a></li><li><a href="services.html#artificial-intelligence">Intelligence artificielle et automatisation</a></li><li><a href="services.html#data-engineering">Ingénierie et entreposage de données</a></li><li><a href="services.html#data-governance">Gouvernance et qualité des données</a></li><li><a href="services.html#project-management">Gestion de projets et de programmes TI</a></li>
         </ul>
       </div>
       <div>
-        <h4>Nous joindre</h4>
+        <h2 class="fh">Nous joindre</h2>
         <ul class="footer-contact">
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><a data-email href="mailto:info@expertiseti.ca">info@expertiseti.ca</a></li>
           <li data-phone-wrap hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><a data-phone href="#"></a></li>
@@ -325,6 +333,7 @@
 <script src="../assets/js/jobs.js"></script>
 <script src="../assets/js/main.js"></script>
 <script src="../assets/js/fx.js"></script>
+<script src="../assets/js/hero.js"></script>
 <script src="../assets/js/v3.js"></script>
 <script src="../assets/js/extras.js"></script>
 <script src="../assets/js/chat.js"></script>

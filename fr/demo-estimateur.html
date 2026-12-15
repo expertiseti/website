@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Démo d’estimateur de prix | ExpertiseTI</title>
+<meta name="description" content="Essayez un estimateur de prix en ligne, le genre d’outil sur mesure que nous ajoutons à un site Web.">
+<link rel="canonical" href="https://expertiseti.ca/fr/demo-estimateur.html">
+<link rel="alternate" hreflang="en-CA" href="https://expertiseti.ca/demo-estimator.html">
+<link rel="alternate" hreflang="fr-CA" href="https://expertiseti.ca/fr/demo-estimateur.html">
+<link rel="alternate" hreflang="x-default" href="https://expertiseti.ca/demo-estimator.html">
+<meta name="theme-color" content="#1f2f63">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ExpertiseTI">
+<meta property="og:title" content="Démo d’estimateur de prix | ExpertiseTI">
+<meta property="og:description" content="Essayez un estimateur de prix en ligne, le genre d’outil sur mesure que nous ajoutons à un site Web.">
+<meta property="og:url" content="https://expertiseti.ca/fr/demo-estimateur.html">
+<meta property="og:image" content="https://expertiseti.ca/assets/img/og-image-fr.png">
+<meta property="og:locale" content="fr_CA">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="manifest" href="../assets/site.webmanifest">
+<link rel="preload" href="../assets/fonts/interdisplay-semibold.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="../assets/fonts/inter-regular.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="../assets/css/styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "@id": "https://expertiseti.ca/#business", "name": "ExpertiseTI", "url": "https://expertiseti.ca/fr/", "logo": "https://expertiseti.ca/assets/img/icon-512.png", "image": "https://expertiseti.ca/assets/img/og-image-fr.png", "email": "info@expertiseti.ca", "description": "Solutions et ressources en technologies de l’information et en intelligence d’affaires : services-conseils, recrutement, conception de sites Web et outils sur mesure.", "areaServed": [{"@type": "AdministrativeArea", "name": "Québec"}, {"@type": "Country", "name": "Canada"}], "availableLanguage": ["fr", "en"], "priceRange": "$$", "knowsAbout": ["Web design", "Business intelligence", "IT consulting", "IT recruitment", "Artificial intelligence"]}</script>
+</head>
+<body data-apply-url="postuler.html" data-assets="../assets/" data-pages='{"home": "index.html", "about": "a-propos.html", "services": "services.html", "employers": "recrutement.html", "jobs": "emplois.html", "apply": "postuler.html", "contact": "nous-joindre.html", "privacy": "confidentialite.html", "help": "aide.html", "gallery": "galerie-services.html", "webdesign": "conception-web.html", "product": "produit.html"}'>
+<a class="skip-link" href="#main">Aller au contenu</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="ExpertiseTI — Accueil">
+      <img src="../assets/img/logo.svg" alt="" width="46" height="46">
+      <span><span class="brand-name" data-brand>Expertise<span>TI</span></span><span class="brand-tag">Solutions et ressources TI et BI</span></span>
+    </a>
+    <nav class="main-nav" id="main-nav" aria-label="Navigation principale">
+      <ul><li class="nav-home"><a href="index.html">Accueil</a></li><li><a href="a-propos.html">À propos</a></li><li><a href="services.html">Services</a></li><li><a href="conception-web.html" aria-current="page">Conception Web</a></li><li><a href="produit.html">Produit</a></li><li><a href="recrutement.html">Recrutement</a></li><li><a href="emplois.html">Offres d’emploi</a></li><li><a href="nous-joindre.html">Nous joindre</a></li></ul>
+      <a class="btn btn--primary btn-mobile" href="postuler.html">Postuler</a>
+    </nav>
+    <div class="header-actions">
+      <a class="lang-switch" href="../demo-estimator.html" hreflang="en" lang="en" data-lang-switch="en" aria-label="English version">EN</a>
+      <a class="btn btn--primary btn--sm" href="postuler.html">Postuler</a>
+      <button class="nav-toggle" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="Menu"><span></span></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<style>
+.dm-flag{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;border:1px solid rgba(246,166,58,.55);color:var(--amber,#f6a63a);font-family:var(--ff-mono,monospace);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:18px}
+.dm{display:grid;grid-template-columns:1.05fr .95fr;gap:26px;align-items:start}
+.dm-panel{padding:30px 28px}
+.dm-brand{display:flex;align-items:center;gap:12px;margin-bottom:22px;padding-bottom:18px;border-bottom:1px solid var(--line,rgba(255,255,255,.1))}
+.dm-brand b{font-family:var(--ff-head,inherit);font-size:1.15rem;color:#fff}.dm-brand small{display:block;color:var(--muted,#8a96b3);font-size:.82rem}
+.dm-brand i{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(246,166,58,.15);color:var(--amber,#f6a63a);font-style:normal;font-weight:700}
+.dm-q{border:0;padding:0;margin:0 0 22px;min-width:0}.dm-q legend,.dm-q>label{display:flex;justify-content:space-between;gap:12px;width:100%;font-weight:600;color:#fff;margin-bottom:10px;padding:0}
+.dm-q output{color:var(--amber,#f6a63a);font-family:var(--ff-head,inherit)}
+.dm-q input[type=range]{width:100%;accent-color:#f6a63a}
+.dm-opts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.dm-opts label{position:relative;display:block;text-align:center;padding:12px 8px;border:1px solid var(--line,rgba(255,255,255,.14));border-radius:12px;cursor:pointer;font-size:.92rem;color:var(--text,#aeb9d1);transition:border-color .2s,background .2s,color .2s}
+.dm-opts input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.dm-opts label:has(input:checked){border-color:var(--amber,#f6a63a);background:rgba(246,166,58,.12);color:#fff}
+.dm-opts label:has(input:focus-visible){outline:2px solid var(--amber,#f6a63a);outline-offset:2px}
+.dm-opts small{display:block;color:var(--muted,#8a96b3);font-size:.76rem;margin-top:2px}
+.dm-check{display:flex;gap:12px;align-items:center;color:var(--text,#aeb9d1)}.dm-check input{width:20px;height:20px;accent-color:#f6a63a;flex:none}
+.dm-out{position:sticky;top:110px}
+.dm-house{width:100%;max-width:340px;margin:0 auto 10px;display:block}
+.dm-house .roof{transition:fill .4s,d .5s}
+.dm-range{text-align:center;font-family:var(--ff-head,inherit);font-weight:600;font-size:clamp(1.9rem,3.6vw,2.6rem);letter-spacing:-.03em;color:#fff;line-height:1.1}
+.dm-range small{display:block;font-family:var(--ff-mono,monospace);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted,#8a96b3);font-weight:400;margin-bottom:8px}
+.dm-lines{list-style:none;margin:20px 0;padding:0;font-size:.92rem}.dm-lines li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed var(--line,rgba(255,255,255,.12));color:var(--text,#aeb9d1)}.dm-lines b{color:#fff;font-weight:600;white-space:nowrap}
+.dm-out .btn{width:100%;justify-content:center}
+.dm-sent{margin-top:18px;padding:16px 18px;border-radius:14px;border:1px solid rgba(79,209,165,.45);background:rgba(79,209,165,.08);font-size:.92rem;color:var(--text,#aeb9d1)}
+.dm-sent b{color:#fff}.dm-sent pre{white-space:pre-wrap;font-family:var(--ff-mono,monospace);font-size:.8rem;margin:10px 0 0;color:#cfe6dc}
+.dm-note{font-size:.84rem;color:var(--muted,#8a96b3);margin-top:14px;text-align:center}
+@media (max-width:900px){.dm{grid-template-columns:1fr}.dm-out{position:static}}
+@media (max-width:480px){.dm-opts{grid-template-columns:1fr}.dm-panel{padding:24px 20px}}
+</style>
+<section class="page-banner">
+  <canvas class="banner-canvas" data-fx="net" aria-hidden="true"></canvas>
+  <img class="banner-logo" src="../assets/img/logo.svg" alt="">
+  <div class="container">
+    <nav aria-label="Fil d’Ariane"><ol class="breadcrumb"><li><a href="index.html">Accueil</a></li><li><a href="conception-web.html">Conception Web</a></li><li aria-current="page">Démo d’estimateur</li></ol></nav>
+    <span class="dm-flag">Démo en direct · entreprise et prix fictifs</span>
+    <h1>Essayez un estimateur de prix</h1>
+    <p class="lead">Voici le genre d’outil que nous ajoutons à un site Web. Il est configuré ici pour une entreprise de toiture : bougez les réglages et regardez l’estimation changer.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="container">
+    <div class="dm" data-demo-estimator data-lang="fr">
+      <form class="card dm-panel" onsubmit="return false" aria-label="Estimation de toiture">
+        <div class="dm-brand"><i aria-hidden="true">TE</i><div><b>Toitures Exemple inc.</b><small>Estimez votre nouvelle toiture en 30 secondes</small></div></div>
+        <div class="dm-q"><label for="dm-area"><span>Superficie du toit</span><output id="dm-area-o" for="dm-area"></output></label><input type="range" id="dm-area" min="600" max="4000" step="50" value="1500"></div>
+        <fieldset class="dm-q"><legend>Revêtement</legend><div class="dm-opts">
+          <label><input type="radio" name="mat" value="asphalt" checked>Bardeaux d’asphalte<small>Le plus courant</small></label>
+          <label><input type="radio" name="mat" value="membrane">Membrane<small>Toits plats</small></label>
+          <label><input type="radio" name="mat" value="metal">Tôle<small>Le plus durable</small></label></div></fieldset>
+        <fieldset class="dm-q"><legend>Pente du toit</legend><div class="dm-opts">
+          <label><input type="radio" name="slope" value="low">Faible</label>
+          <label><input type="radio" name="slope" value="mid" checked>Moyenne</label>
+          <label><input type="radio" name="slope" value="steep">Forte</label></div></fieldset>
+        <fieldset class="dm-q"><legend>Hauteur du bâtiment</legend><div class="dm-opts">
+          <label><input type="radio" name="floors" value="1" checked>1 étage</label>
+          <label><input type="radio" name="floors" value="2">2 étages</label>
+          <label><input type="radio" name="floors" value="3">3 ou plus</label></div></fieldset>
+        <label class="dm-check"><input type="checkbox" id="dm-tear" checked><span>Enlever l’ancien revêtement</span></label>
+      </form>
+      <div class="card dm-panel dm-out" aria-live="polite">
+        <svg class="dm-house" viewBox="0 0 340 200" role="img" aria-label="Aperçu de la maison"><rect x="70" y="110" width="200" height="80" rx="4" fill="#1b2748" stroke="rgba(255,255,255,.18)"/><g class="fl"></g><rect x="150" y="140" width="40" height="50" rx="3" fill="#0d1530" stroke="rgba(255,255,255,.2)"/><rect x="92" y="128" width="36" height="28" rx="3" fill="#7cc4f5" opacity=".45"/><rect x="212" y="128" width="36" height="28" rx="3" fill="#7cc4f5" opacity=".45"/><path class="roof" d="M50 112 L170 50 L290 112 Z" fill="#5b6274"/><path d="M20 190h300" stroke="rgba(255,255,255,.2)"/></svg>
+        <p class="dm-range"><small>Fourchette de prix estimée</small><span id="dm-range"></span></p>
+        <ul class="dm-lines" id="dm-lines"></ul>
+        <button class="btn btn--primary" type="button" id="dm-send">Demander une soumission exacte</button>
+        <div class="dm-sent" id="dm-sent" hidden></div>
+        <p class="dm-note">Démo seulement : rien n’est envoyé, et les prix sont inventés.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section section--soft">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Pour votre entreprise</span>
+      <h2>La même idée, avec vos services et vos prix</h2>
+      <p>Nous bâtissons l’estimateur autour de ce que vous vendez : vos questions, vos règles de prix, vos couleurs. Chaque demande vous parvient par courriel, et par texto si vous le souhaitez.</p>
+      <p style="margin-top:22px"><a class="btn btn--primary" href="conception-web.html#brief">Voir une démo pour mon entreprise</a> <a class="btn btn--outline" href="conception-web.html#fonctions-sur-mesure">Voir les prix</a></p>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html"><img src="../assets/img/logo.svg" alt="" width="46" height="46"><span class="brand-name" data-brand>Expertise<span>TI</span></span></a>
+        <p>Solutions et ressources en technologies de l’information et en intelligence d’affaires : services-conseils, recrutement, conception Web et notre propre logiciel.</p>
+        <ul class="social"><li><a data-social="linkedin" href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg></a></li><li><a data-social="facebook" href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5H16l.4-3h-2.9V8.6c0-.87.25-1.46 1.5-1.46h1.6V4.46A21 21 0 0 0 14.27 4.3c-2.3 0-3.87 1.4-3.87 3.98V10.5H7.8v3h2.6V21z"/></svg></a></li><li><a data-social="instagram" href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a></li><li><a data-social="x" href="#" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.33l4.37 5.78zm-1.08 16.17h1.7L7.4 4.74H5.57z"/></svg></a></li><li><a data-social="youtube" href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.76-1.77C18.25 5 12 5 12 5s-6.25 0-7.84.43A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.76 1.77C5.75 19 12 19 12 19s6.25 0 7.84-.43a2.5 2.5 0 0 0 1.76-1.77A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15V9l5.2 3z"/></svg></a></li></ul>
+      </div>
+      <div>
+        <h2 class="fh">Entreprise</h2>
+        <ul class="footer-links">
+          <li><a href="a-propos.html">À propos</a></li>
+          <li><a href="services.html">Nos services</a></li>
+          <li><a href="conception-web.html">Studio de conception Web</a></li>
+          <li><a href="produit.html">Notre produit</a></li>
+          <li><a href="recrutement.html">Recrutement et placement</a></li>
+          <li><a href="emplois.html">Offres d’emploi</a></li>
+          <li><a href="postuler.html">Postuler</a></li>
+          <li><a href="aide.html">Centre d’aide</a></li> <li><a href="faq.html">FAQ</a></li> <li><a href="articles.html">Articles</a></li> <li><a href="bilan-site.html">Bilan de site gratuit</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="fh">Expertise</h2>
+        <ul class="footer-links">
+          <li><a href="services.html#business-intelligence">Intelligence d’affaires et analytique</a></li><li><a href="services.html#artificial-intelligence">Intelligence artificielle et automatisation</a></li><li><a href="services.html#data-engineering">Ingénierie et entreposage de données</a></li><li><a href="services.html#data-governance">Gouvernance et qualité des données</a></li><li><a href="services.html#project-management">Gestion de projets et de programmes TI</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="fh">Nous joindre</h2>
+        <ul class="footer-contact">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><a data-email href="mailto:info@expertiseti.ca">info@expertiseti.ca</a></li>
+          <li data-phone-wrap hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><a data-phone href="#"></a></li>
+
+        </ul>
+        <a class="btn btn--primary btn--sm" style="margin-top:22px" href="nous-joindre.html">Écrivez-nous</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> ExpertiseTI. Tous droits réservés.</span>
+      <a href="confidentialite.html">Politique de confidentialité</a>
+    </div>
+  </div>
+</footer>
+<script src="../assets/js/config.js"></script>
+<script src="../assets/js/jobs.js"></script>
+<script src="../assets/js/main.js"></script>
+<script src="../assets/js/fx.js"></script>
+<script src="../assets/js/v3.js"></script>
+<script src="../assets/js/demo.js"></script>
+<script src="../assets/js/chat.js"></script>
+</body>
+</html>

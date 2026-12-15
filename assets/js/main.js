@@ -103,8 +103,9 @@
     var key = a.getAttribute("data-social"), url = social[key];
     if (url === null) { var li = a.closest("li"); (li || a).remove(); return; }
     if (url) { a.href = url; a.target = "_blank"; a.rel = "noopener"; }
-    else { a.classList.add("is-placeholder"); a.removeAttribute("href"); a.setAttribute("aria-disabled", "true"); a.title = a.getAttribute("aria-label") + " — " + T.soon; }
+    else { var li2 = a.closest("li"); (li2 || a).remove(); }   /* no link yet: the icon stays hidden until a URL is added in config.js */
   });
+  $$("ul.social").forEach(function (u) { if (!u.children.length) { var h = u.previousElementSibling; if (h && /^H\d$/.test(h.tagName)) h.remove(); u.remove(); } });   /* social list is empty */
   $$("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
 
   /* ---------- Reveal on scroll ---------- */
@@ -277,4 +278,74 @@
         .then(function () { btn.disabled = false; btn.innerHTML = btnLabel; if (posSel) posSel.dispatchEvent(new Event("change")); });
     });
   });
+})();
+
+/* ==========================================================================
+   Add-ons (December 2026): spam time-trap, CV upload to Google Drive,
+   visitor statistics, booking button, privacy notes. All driven by config.js.
+   ========================================================================== */
+(function () {
+  "use strict";
+  var CFG = window.SITE_CONFIG || {}, FR = (document.documentElement.lang || "").toLowerCase().indexOf("fr") === 0, T0 = Date.now();
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var show = function (sel) { $$(sel).forEach(function (e) { e.hidden = false; }); };
+
+  /* Visitor statistics (Cloudflare Web Analytics, no cookies) */
+  var tok = (CFG.analytics || {}).cloudflareToken;
+  if (tok && /^[a-f0-9]{20,}$/i.test(tok) && location.protocol.indexOf("http") === 0) {
+    var s = document.createElement("script"); s.type = "module"; s.src = "https://static.cloudflareinsights.com/beacon.min.js";
+    s.setAttribute("data-cf-beacon", JSON.stringify({ token: tok })); document.head.appendChild(s); show("[data-analytics-note]");
+  }
+
+  /* Booking button */
+  if (CFG.bookingUrl && /^https:\/\//.test(CFG.bookingUrl)) { $$("[data-book]").forEach(function (a) { a.href = CFG.bookingUrl; a.hidden = false; }); show("[data-book-wrap]"); }
+
+  /* Privacy officer */
+  var po = CFG.privacyOfficer || {};
+  if (po.name) $$("[data-privacy-officer]").forEach(function (p) { p.textContent = (FR ? "Personne responsable : " : "Person in charge: ") + po.name + (po.title ? (FR ? ", " : ", ") + po.title : "") + "."; p.hidden = false; });
+
+  /* CV upload: the file goes to the business Google Drive through a small Google Apps Script */
+  var CVURL = CFG.cvUploadUrl && /^https:\/\/script\.google\.com\//.test(CFG.cvUploadUrl) ? CFG.cvUploadUrl : "";
+  var up = document.querySelector("[data-cv-upload]"), lk = document.querySelector("[data-cv-link]"), MAX = 5 * 1024 * 1024;
+  if (CVURL) show("[data-cv-note]");
+  if (CVURL && up && lk) {
+    var fileIn = up.querySelector("input"), linkIn = lk.querySelector("input");
+    up.hidden = false; fileIn.disabled = false; fileIn.required = true; fileIn.removeAttribute("name");
+    lk.hidden = true; linkIn.required = false; linkIn.type = "text";
+  }
+  var msg = function (form, type, text) { var st = form.querySelector(".form-status"); if (!st) return; st.className = "form-status is-" + type; st.textContent = text; };
+
+  document.addEventListener("submit", function (e) {
+    var form = e.target; if (!form || !form.matches || !form.matches("form[data-formspree]")) return;
+    /* spam: hidden field filled in, or sent faster than a person can type */
+    var hp = form.querySelector("input[name=_gotcha]");
+    if ((hp && hp.value) || Date.now() - T0 < 2500) { e.preventDefault(); e.stopPropagation(); return; }
+    if (!CVURL || form.getAttribute("data-formspree") !== "apply" || form.getAttribute("data-cv-done") === "1") return;
+    var fileIn = form.querySelector("[data-cv-upload] input"), linkIn = form.querySelector("[data-cv-link] input"), f = fileIn && fileIn.files && fileIn.files[0];
+    if (!form.checkValidity() || !f) return;               /* let the normal handler show what is missing */
+    e.preventDefault(); e.stopPropagation();
+    if (f.size > MAX || !/\.(pdf|docx?)$/i.test(f.name)) { msg(form, "error", FR ? "Le CV doit être un fichier PDF ou Word de 5 Mo ou moins." : "The CV must be a PDF or Word file of 5 MB or less."); return; }
+    var btn = form.querySelector("button[type=submit]"), label = btn.innerHTML; btn.disabled = true; btn.textContent = FR ? "Téléversement du CV…" : "Uploading your CV…";
+    var fail = function () { btn.disabled = false; btn.innerHTML = label; msg(form, "error", (FR ? "Le CV n’a pas pu être téléversé. Réessayez ou envoyez-le à " : "The CV could not be uploaded. Try again or email it to ") + (CFG.email || "") + "."); };
+    var rd = new FileReader();
+    rd.onerror = fail;
+    rd.onload = function () {
+      var g = function (n) { var el = form.querySelector("[name=" + n + "]"); return el ? el.value : ""; };
+      fetch(CVURL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ fileName: f.name, type: f.type, data: String(rd.result).split(",")[1],
+        firstName: g("first_name"), lastName: g("last_name"), email: g("email"), phone: g("phone"), position: g("position"), city: g("city"), lang: FR ? "fr" : "en" }) })
+        .then(function (r) { return r.json(); })
+        .then(function (d) {
+          if (!d || !d.ok || !d.url) return fail();
+          linkIn.value = d.url; fileIn.required = false; form.setAttribute("data-cv-done", "1"); btn.disabled = false; btn.innerHTML = label;
+          if (form.requestSubmit) form.requestSubmit(); else btn.click();
+          setTimeout(function () { form.removeAttribute("data-cv-done"); fileIn.required = true; }, 4000);
+        }).catch(fail);
+    };
+    rd.readAsDataURL(f);
+  }, true);
+})();
+
+/* Prefill a form's message with the result of a free tool (kept only in this browser tab) */
+(function () {
+  try { var p = JSON.parse(sessionStorage.getItem("eti-prefill") || "null"); if (!p) return; var el = document.getElementById(p.target); if (!el || el.value) return; el.value = p.text; sessionStorage.removeItem("eti-prefill"); } catch (e) {}
 })();

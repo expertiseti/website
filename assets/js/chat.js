@@ -202,6 +202,13 @@
       m.l.forEach(function (k) { var L = linkOf(k); if (L) { var a = el("a", "chat-link", esc(L.label)); a.href = L.url; lr.appendChild(a); } });
       if (lr.childNodes.length) wrap.appendChild(lr);
     }
+    if (m.x && m.x.length) {
+      var xr = el("div", "chat-links");
+      m.x.forEach(function (k) { var a = el("a", "chat-link", esc(k[0])); a.href = k[1]; if (/^https:/.test(k[1])) { a.target = "_blank"; a.rel = "noopener"; }
+        if (k[2]) a.addEventListener("click", function () { try { sessionStorage.setItem("eti-prefill", JSON.stringify({ target: k[2], text: k[3] })); } catch (e) {} });
+        xr.appendChild(a); });
+      wrap.appendChild(xr);
+    }
     if (m.c && m.c.length) { if (m.ct) wrap.appendChild(el("p", "chat-sub", esc(m.ct))); wrap.appendChild(chipRow(m.c, m.cc)); }
     if (m.ho) { var hb = el("button", "chat-chip chat-chip--cta", esc(T.leave)); hb.type = "button"; hb.setAttribute("data-act", "handoff"); var hr = el("div", "chat-chips"); hr.appendChild(hb); wrap.appendChild(hr); }
     if (m.fbk && fresh) {
@@ -219,7 +226,61 @@
   }
   function welcome() { bot({ t: T.welcome, c: T.chips, cc: "chat-chips--start" }, 350); }
 
+  /* ---------- Smart layer: recognises what the visitor wants to DO and offers the matching tool,
+     demo or form, with the form already filled in with their own words. ---------- */
+  var FRL = LANG === "fr";
+  var SMART = (FRL ? [
+    [/\b(estimateur|calculateur|calculer un prix|outil de soumission)\b/, "Voici un estimateur de prix que vous pouvez essayer tout de suite. Nous pouvons en bâtir un pour vos services.", [["Essayer l’estimateur", "demo-estimateur.html"], ["Voir les prix", "conception-web.html#fonctions-sur-mesure"]]],
+    [/\b(reservation|reserver|rendez vous|prise de rendez)\b.*\b(en ligne|site|clients|outil|systeme)\b|\b(systeme|outil) de reservation\b/, "Vos clients peuvent réserver en ligne, et vous recevez une alerte sur votre téléphone. Essayez la démo.", [["Essayer la réservation", "demos.html#booking"], ["Voir les prix", "conception-web.html#fonctions-sur-mesure"]]],
+    [/\bconfigurateur|configurer (un|mon|son) produit|personnaliser (un|mon|son) produit\b/, "Un configurateur laisse le client composer son produit et voir le prix changer. Voici une démo.", [["Essayer le configurateur", "demos.html#configurator"]]],
+    [/\b(formulaire intelligent|demande de soumission|joindre des photos|formulaire avec photos)\b/, "Un formulaire intelligent recueille les photos et les mesures, puis trie les demandes par urgence. Voici une démo.", [["Essayer le formulaire", "demos.html#smart-form"]]],
+    [/\b(diagnostic|questionnaire guide)\b/, "Un diagnostic guidé mène le client de son problème à la bonne solution. Voici une démo.", [["Essayer le diagnostic", "demos.html#diagnostic"]]],
+    [/\b(demo|demos|demonstration|exemples? d outils?)\b/, "Nous avons cinq démos en direct que vous pouvez essayer librement.", [["Voir les démos", "demos.html"], ["Estimateur de prix", "demo-estimateur.html"]]],
+    [/\b(site|page)\b.*\b(lent|lente|rapide|vitesse|note|score|referencement|seo|google)\b|\b(bilan|audit|verifier|tester|analyser)\b.*\bsite\b/, "Notre bilan gratuit note votre site pour la vitesse, l’affichage sur téléphone et le référencement, en 30 secondes environ.", [["Faire le bilan gratuit", "bilan-site.html"]]],
+    [/\b(apercu|maquette|a quoi ressemblerait|de quoi aurait l air)\b/, "Choisissez votre secteur et vos couleurs, et voyez une page d’accueil pour votre entreprise en quelques secondes.", [["Voir mon aperçu", "apercu-site.html"]]],
+    [/\b(besoin|veux|voudrais|cherche|aimerais|faire|creer|refaire|refonte|nouveau)\b.*\b(site|site web|site internet)\b/, "Avec plaisir. J’ai préparé le formulaire de demande avec votre message; il vous reste à le compléter. Vous pouvez aussi voir un aperçu d’abord.", [["Ouvrir ma demande", "conception-web.html#brief", "wd-desc", "{q}"], ["Voir un aperçu de mon site", "apercu-site.html"], ["Comparer les forfaits", "conception-web.html#compare"]]],
+    [/^(?=.*\b(rapports?|excel|chiffriers?)\b)(?=.*\b(temps|heures|long|manuel|main|automatis|perd|perdons))|\bcombien.*(economiser|sauver)\b/, "Notre calculateur estime ce que vous coûtent les rapports manuels chaque année.", [["Calculer mes économies", "outils-affaires.html#savings"]]],
+    [/\b(maturite|ou en sommes|ou on en est|par ou commencer|evaluation numerique)\b/, "Dix questions, deux minutes : vous obtenez une note et trois points de départ.", [["Répondre au questionnaire", "outils-affaires.html#quiz"]]],
+    [/\b(alerte|aviser|prevenir|notifier)\b.*\b(emploi|poste|offre)|\balertes? d emploi\b/, "Laissez votre courriel et votre domaine : nous vous écrirons quand un poste correspondant s’ouvrira.", [["M’inscrire aux alertes", "emplois.html#job-alerts"]]],
+    [/\b(recommander|referer|recommandation)\b/, "Merci d’y penser! Vous pouvez recommander quelqu’un ici.", [["Recommander un candidat", "emplois.html#refer"]]],
+    [/\b(afficher|publier|poster)\b.*\b(poste|offre|emploi)|\b(embaucher|recruter|besoin d un|cherche un)\b.*\b(developpeur|analyste|consultant|ressource|employe|specialiste|programmeur)\b/, "Décrivez-nous le poste; j’ai préparé le formulaire avec votre message.", [["Afficher un poste", "recrutement.html#post-a-job", "pj-desc", "{q}"]]],
+    [/\b(parler|appel|appeler|rencontre|reunion|rendez vous)\b.*\b(quelqu un|vous|equipe|conseiller|personne)|\b(reserver|planifier) un appel\b/, "Bien sûr. {book}", "BOOK"],
+    [/\b(faq|questions frequentes|articles?|blogue)\b/, "Voici nos réponses aux questions courantes et nos articles.", [["FAQ", "faq.html"], ["Articles", "articles.html"]]]
+  ] : [
+    [/\b(estimator|price calculator|quote calculator|calculate a price|quoting tool)\b/, "Here is a price estimator you can try right now. We can build one for your services.", [["Try the estimator", "demo-estimator.html"], ["See prices", "web-design.html#custom-features"]]],
+    [/\b(booking|bookings|appointments?|reservations?|scheduling)\b.*\b(online|website|site|system|tool|clients|customers)\b|\b(booking|scheduling) (system|tool)\b/, "Your clients can book online, and you get an alert on your phone. Try the demo.", [["Try online booking", "demos.html#booking"], ["See prices", "web-design.html#custom-features"]]],
+    [/\bconfigurator|configure (a|my|their) product|customi[sz]e (a|my|their) product|product builder\b/, "A configurator lets the client build the product and watch the price change. Here is a demo.", [["Try the configurator", "demos.html#configurator"]]],
+    [/\b(smart form|quote request form|attach photos|form with photos|upload photos)\b/, "A smart form collects photos and measurements, then sorts requests by urgency. Here is a demo.", [["Try the smart form", "demos.html#smart-form"]]],
+    [/\b(diagnostic|guided questionnaire|troubleshoot)/, "A guided diagnostic leads the client from their problem to the right solution. Here is a demo.", [["Try the diagnostic", "demos.html#diagnostic"]]],
+    [/\b(demo|demos|demonstration|examples? of tools?)\b/, "We have five live demos you can try freely.", [["See the demos", "demos.html"], ["Price estimator", "demo-estimator.html"]]],
+    [/\b(site|website|page)\b.*\b(slow|fast|speed|score|seo|google|ranking|rank)\b|\b(check ?up|audit|check|test|analy[sz]e)\b.*\b(site|website)\b/, "Our free check-up scores your site for speed, phone display and search basics in about 30 seconds.", [["Run the free check-up", "site-checkup.html"]]],
+    [/\b(preview|mock ?up|what would .* look like|sample design)\b/, "Pick your industry and colours and see a home page for your business in seconds.", [["See my preview", "site-preview.html"]]],
+    [/\b(need|want|looking for|would like|build|create|make|redo|redesign|new)\b.*\b(website|web site|site)\b/, "Gladly. I have prepared the request form with your message; you only need to complete it. You can also see a preview first.", [["Open my request", "web-design.html#brief", "wd-desc", "{q}"], ["Preview my site", "site-preview.html"], ["Compare the packages", "web-design.html#compare"]]],
+    [/^(?=.*\b(reports?|reporting|excel|spreadsheets?)\b)(?=.*\b(time|hours|manual|by hand|automat|waste|wasting|slow))|\bhow much .*\b(save|saving)/, "Our calculator estimates what manual reporting costs you each year.", [["Calculate my savings", "business-tools.html#savings"]]],
+    [/\b(maturity|where do we stand|where to start|digital assessment|readiness)\b/, "Ten questions, two minutes: you get a score and three places to start.", [["Take the quiz", "business-tools.html#quiz"]]],
+    [/\b(alert|notify|tell me|let me know)\b.*\b(job|position|opening)|\bjob alerts?\b/, "Leave your email and your field and we will write when a matching position opens.", [["Sign up for job alerts", "jobs.html#job-alerts"]]],
+    [/\b(refer|referral|recommend) (a |someone|somebody|a friend|a candidate|my )/, "Thank you for thinking of it! You can recommend someone here.", [["Refer a candidate", "jobs.html#refer"]]],
+    [/\b(post|publish|advertise)\b.*\b(job|position|opening)|\b(hire|hiring|recruit|need a|looking for a)\b.*\b(developer|analyst|consultant|resource|employee|specialist|programmer|engineer)\b/, "Tell us about the position; I have prepared the form with your message.", [["Post a job", "recruitment.html#post-a-job", "pj-desc", "{q}"]]],
+    [/\b(talk|speak|call|meet|meeting)\b.*\b(someone|somebody|you|team|person|advisor|human)|\b(book|schedule) a call\b/, "Of course. {book}", "BOOK"],
+    [/\b(faq|frequent questions|articles?|blog)\b/, "Here are our answers to common questions and our articles.", [["FAQ", "faq.html"], ["Articles", "articles.html"]]]
+  ]);
+  function smart(text) {
+    var n = norm(text), q = text.slice(0, 280);
+    for (var i = 0; i < SMART.length; i++) {
+      if (!SMART[i][0].test(n)) continue;
+      var t = SMART[i][1], x = SMART[i][2];
+      if (x === "BOOK") {
+        var hasB = CFG.bookingUrl && /^https:\/\//.test(CFG.bookingUrl), msg = (FRL ? "Message de l’assistant : " : "From the assistant: ") + q;
+        t = t.replace("{book}", hasB ? (FRL ? "Choisissez une plage dans notre agenda, ou écrivez-nous." : "Pick a time in our calendar, or write to us.") : (FRL ? "J’ai préparé le formulaire avec votre message." : "I have prepared the contact form with your message."));
+        x = (hasB ? [[FRL ? "Réserver un appel" : "Book a call", CFG.bookingUrl]] : []).concat([[FRL ? "Nous écrire" : "Write to us", FRL ? "nous-joindre.html" : "contact.html", "c-message", msg]]);
+      } else x = x.map(function (k) { return k[3] ? [k[0], k[1], k[2], k[3].replace("{q}", q)] : k; });
+      return { t: t, x: x, fbk: true };
+    }
+    return null;
+  }
+
   function answer(text) {
+    var sm = smart(text); if (sm) { state.fails = 0; bot(sm); return; }
     loadKB(function () {
       var res = search(text, 6), top = res[0];
       if (top && top.s >= 0.6) {

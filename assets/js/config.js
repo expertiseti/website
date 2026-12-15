@@ -53,6 +53,36 @@ window.SITE_CONFIG = {
      true  = candidates upload a PDF/Word file (requires a paid Formspree plan that includes file uploads). */
   cvUpload: false,
 
+  /* CV UPLOAD TO GOOGLE DRIVE (free).
+     Paste the "Web app URL" of the Google Apps Script here (see README, "CV upload").
+     When it is set, candidates upload a PDF or Word file (5 MB max.); the file is saved
+     in your Google Drive and the application email contains a link to it.
+     Leave "" to keep the "link to your CV" field. */
+  cvUploadUrl: "",
+
+  /* VISITOR STATISTICS (Cloudflare Web Analytics, free, no cookies).
+     Paste the token from the Cloudflare snippet: the long code after "token": */
+  analytics: {
+    cloudflareToken: "f3c2e2b921c34ec2b626c5c17899e06e"
+  },
+
+  /* FREE WEBSITE CHECK-UP (optional).
+     The check-up uses Google's free PageSpeed service. Without a key it shares a small public quota
+     and can answer "busy" on a popular day. A free Google API key (PageSpeed Insights API) removes that limit. */
+  pagespeedKey: "",
+
+  /* "BOOK A CALL" BUTTON.
+     Paste the link of your Google Calendar appointment schedule.
+     Leave "" to hide the button. */
+  bookingUrl: "",
+
+  /* PERSON IN CHARGE OF THE PROTECTION OF PERSONAL INFORMATION (shown on the privacy page).
+     Leave name "" to show nothing. */
+  privacyOfficer: {
+    name:  "",
+    title: ""
+  },
+
   /* Public email address shown on the site. */
   email: "info@expertiseti.ca",
 
@@ -63,8 +93,7 @@ window.SITE_CONFIG = {
 
   /* SOCIAL MEDIA — placeholders.
      Paste the full URL of each company page when it is ready.
-     Empty links are shown as dimmed icons that cannot be clicked.
-     Set a network to null to remove its icon completely. */
+     A network left empty ("") is not shown on the site. */
   social: {
     linkedin:  "",   // e.g. "https://www.linkedin.com/company/expertiseti"
     facebook:  "",   // e.g. "https://www.facebook.com/expertiseti"
