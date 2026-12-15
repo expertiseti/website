@@ -69,7 +69,7 @@ window.SITE_CONFIG = {
   /* FREE WEBSITE CHECK-UP (optional).
      The check-up uses Google's free PageSpeed service. Without a key it shares a small public quota
      and can answer "busy" on a popular day. A free Google API key (PageSpeed Insights API) removes that limit. */
-  pagespeedKey: "",
+  pagespeedKey: "AIzaSyC-0VfY_slZLzOqWjyDZ54g1BtAvU66yws",
 
   /* "BOOK A CALL" BUTTON.
      Paste the link of your Google Calendar appointment schedule.
